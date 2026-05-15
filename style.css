@@ -1,0 +1,145 @@
+/* General layout */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f4f4f4, #e0e0e0);
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation Menu */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2c3e50;
+    color: white;
+    padding: 20px 40px;
+    animation: slideDown 1s ease-in-out;
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+.navbar a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.navbar a:hover {
+    color: #4CAF50;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 300px 200px;
+    background: linear-gradient(45deg, #4CAF50, #2c3e50);
+    color: white;
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* Make the heading larger */
+.hero h1 {
+    font-size: 50px; 
+    font-weight: bold;
+    margin-bottom: 70px;
+}
+
+/* Make the slogan larger */
+.hero p {
+    font-size: 28px; 
+    font-style: italic;
+}
+
+/* Loading Spinner */
+.loader {
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #4CAF50;
+    border-radius: 50%;
+    width: 0px;
+    height: 0px;
+    margin: 0px auto;
+    animation: spin 1s linear infinite;
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 40px;
+    animation: slideIn 1.5s ease-in-out;
+}
+
+/* Product Cards */
+.card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+.card img {
+    width: 50%;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+.card img:hover {
+    transform: rotate(3deg);
+}
+
+/* CTA Button */
+.cta {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+    transition: background 0.3s ease;
+}
+.cta:hover {
+    background: #388E3C;
+}
+
+/* Animations */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+@keyframes slideIn {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
